@@ -131,7 +131,7 @@ myStartupHook = do
   -- background
   spawnOnce "feh --bg-fill $HOME/.xmonad/background.jpg"
   -- compositor ( additional window effects )
-  spawnOnce "picom --config /dev/null -bGC --focus-exclude \"class_g = 'Dmenu'\" --inactive-dim 0.3"
+  spawnOnce "picom --config /dev/null --daemon --backend glx --vsync --no-fading-openclose --unredir-if-possible-exclude \"class_g = 'exiled-exchange-2'\" --focus-exclude \"class_g = 'Dmenu'\" --log-level warn --log-file /tmp/picom.log"
   spawnOnce "xkbcomp ~/.xkb_layout.xkb $DISPLAY"
   spawnOnce "xclip"
   spawnOnce "redshift -P -O 5000"
@@ -223,6 +223,8 @@ myManageHook =
   , [ className =? c --> doShift (w !! 3) | c <- entApp ]
   , [ className =? c --> doShift (w !! 4) | c <- playApp ]
   , [ className =? c --> doShift (w !! 5) | c <- prodApp ]
+  , [ title =? "Exiled Exchange 2" --> doFloat ]
+  , [ className =? "exiled-exchange-2" --> doFloat ]
   , [ className =? c --> doFloat          | c <- floatingApp ]
   , [ className =? c --> doIgnore         | c <- ignoreApp ]
   , [ isDialog       --> doCenterFloat ]
@@ -242,7 +244,7 @@ myManageHook =
     entApp = ["MPlayer", "smplayer", "mpv", "Gimp"]
     playApp = ["player", "Genymotion Player"]
     prodApp = ["MuPDF"]
-    floatingApp = ["SecureCRT", "TeamViewer", "Xmessage"]
+    floatingApp = ["SecureCRT", "TeamViewer", "Xmessage", "Exiled-exchange-2", "exiled-exchange-2"]
     ignoreApp = ["desktop", "desktop_window", "stalonetray", "trayer"]
 -- }}}
 

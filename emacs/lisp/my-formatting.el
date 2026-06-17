@@ -8,6 +8,12 @@
   :init
   (apheleia-global-mode 1))
 
+(add-hook 'before-save-hook #'delete-trailing-whitespace)
+
+(use-package markdown-mode
+  :mode (("\\.md\\'" . markdown-mode)
+         ("\\.markdown\\'" . markdown-mode)))
+
 ;; Manual trigger if you want to format without saving.
 (with-eval-after-load 'general
   (my/leader

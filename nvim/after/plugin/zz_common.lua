@@ -1,1 +1,1 @@
-vim.cmd.colorscheme("western")
+vim.cmd.colorscheme("duck")

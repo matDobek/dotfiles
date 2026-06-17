@@ -65,10 +65,35 @@
   (add-to-list 'completion-at-point-functions #'cape-file)
   (add-to-list 'completion-at-point-functions #'cape-dabbrev))
 
+(defun my/git-worktree-p (directory)
+  "Return non-nil when DIRECTORY is inside a valid Git worktree."
+  (eq 0 (call-process "git" nil nil nil
+                      "-C" directory
+                      "rev-parse"
+                      "--is-inside-work-tree")))
+
+(defun my/find-file-in-directory (directory)
+  "Find a file below DIRECTORY."
+  (let ((default-directory (file-name-as-directory (file-truename directory))))
+    (if (fboundp 'consult-find)
+        (consult-find default-directory)
+      (find-file default-directory))))
+
+(defun my/find-file-in-project-or-directory ()
+  "Find a file in a valid Git project, falling back to the launch directory."
+  (interactive)
+  (let* ((project (project-current nil))
+         (root (when project (project-root project))))
+    (if (and root (my/git-worktree-p root))
+        (project-find-file)
+      (my/find-file-in-directory
+       (or (bound-and-true-p my/treemacs-root-directory)
+           default-directory)))))
+
 ;; Leader bindings for the search stack — wire into general.el if loaded.
 (with-eval-after-load 'general
   (my/leader
-    "sf" '(project-find-file :which-key "find file in project")
+    "sf" '(my/find-file-in-project-or-directory :which-key "find file")
     "sF" '(find-file :which-key "find file by path")
     "sb" '(consult-buffer :which-key "buffers")
     "sg" '(consult-ripgrep :which-key "ripgrep")
