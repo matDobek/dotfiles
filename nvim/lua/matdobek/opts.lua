@@ -18,7 +18,7 @@ vim.opt.relativenumber = true -- display relative number
 
 vim.opt.scrolloff = 10        -- keep X lines above and below cursor when scrolling
 vim.opt.colorcolumn = "80"    -- show a vertical line at column 80
-vim.opt.textwidth = 80        -- set text width to 80 characters
+vim.opt.textwidth = 0         -- set automatic line breaking at N characters
 vim.opt.formatoptions = "ro"  -- :help fo-table
 -- vim.opt.wrap = false          -- display long lines as just one line
 
