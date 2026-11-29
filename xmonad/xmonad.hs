@@ -34,7 +34,7 @@ import qualified XMonad.StackSet as W
 
 main = do
     j <- spawnPipe "/home/cr0xd/main/friday/dotfiles/eww/modules/friday--notifications.sh --init &"
-    h <- spawnPipe "eww close-all && eww reload && eww open dock && eww open control-center && eww open notification-center"
+    -- h <- spawnPipe "eww close-all && eww reload && eww open dock && eww open control-center && eww open notification-center"
     xmonad
       $ docks
       $ ewmh
