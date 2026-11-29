@@ -1,0 +1,14 @@
+table inet k3s_exclude {
+  chain pods_forward {
+    type filter hook forward priority -100; policy accept;
+    ip saddr 10.42.0.0/16 ip daddr 10.42.0.0/16 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+  }
+  chain pods_input {
+    type filter hook input priority -100; policy accept;
+    iifname "cni0" ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+  }
+  chain pods_output {
+    type route hook output priority -100; policy accept;
+    ip daddr 10.42.0.0/16 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+  }
+}

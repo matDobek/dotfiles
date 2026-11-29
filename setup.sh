@@ -186,6 +186,18 @@ function gpg() {
 
 
 #================
+# system.d (root, needs sudo)
+#================
+
+function systemd_units() {
+  sudo mkdir -p /etc/dotfiles/system.d
+  sudo ln -sf $dotfiles_dir/system.d/* /etc/dotfiles/system.d/
+
+  sudo systemctl link $dotfiles_dir/system.d/k3s-mullvad-nft.service
+  sudo systemctl enable k3s-mullvad-nft.service
+}
+
+#================
 #================
 
 
@@ -212,3 +224,5 @@ emacs
 helix
 
 ruby
+
+systemd_units

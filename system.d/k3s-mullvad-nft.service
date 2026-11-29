@@ -1,0 +1,14 @@
+[Unit]
+Description=Let k3s pod network bypass Mullvad firewall
+Before=k3s.service
+After=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/sbin/nft delete table inet k3s_exclude
+ExecStart=/usr/sbin/nft -f /etc/dotfiles/system.d/k3s-mullvad.nft
+ExecStop=/usr/sbin/nft delete table inet k3s_exclude
+
+[Install]
+WantedBy=multi-user.target
